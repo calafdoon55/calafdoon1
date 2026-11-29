@@ -1,0 +1,165 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Gender {
+  MALE
+  FEMALE
+}
+
+enum MaritalStatus {
+  SINGLE
+  DIVORCED
+  WIDOWED
+}
+
+enum ReligiousLevel {
+  VERY_PRACTICING
+  PRACTICING
+  MODERATE
+}
+
+enum RequestStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+}
+
+model Profile {
+  id                  String         @id @default(uuid())
+  fullName            String
+  gender              Gender
+  age                 Int
+  city                String
+  country             String
+  originCity          String?        // Deegaanka asal ahaan (e.g. Hargeisa, Mogadishu, Garowe, Kismayo, Jigjiga)
+  maritalStatus       MaritalStatus  @default(SINGLE)
+  hasChildren         Boolean        @default(false)
+  childrenCount       Int            @default(0)
+  
+  // Shaqo & Waxbarasho
+  profession          String
+  educationLevel      String         // e.g. "Jaamacad (Degree)", "Master's", "Dugsiga Sare"
+  
+  // Diinta & Dhaqanka (Halal Matching)
+  religiousCommitment ReligiousLevel @default(PRACTICING)
+  prayerHabit         String         // e.g. "Tukanaya dhammaan 5-ta salaadood masjid/waqtiga"
+  quranHafiz          String         // e.g. "Dhameeyey 30-ka Jus", "15 Jus", "Qaybo yaryar"
+  dressOrSunnah       String         // Gabadha: "Xijaab buuxa/Niqaab", Wiilka: "Gadh/Sunno"
+  polygamyStatus      String?        // Wiil: "1 xaas leh oo labaad raba" ama "Keli", Gabadh: "Oggol / Diidan"
+  clanHeritage        String?        // Dhaqanka/Beesha (Optional, dadka qaar waxay doorbidaan xog-wadaag)
+
+  // Qofka iyo Hadafka
+  aboutMe             String         @db.Text
+  partnerExpectations String         @db.Text
+
+  // Privacy & Wali
+  photoUrl            String?
+  photoBlurred        Boolean        @default(true)
+  waliName            String?        // Magaca Mas'uulka (Wali)
+  waliPhone           String?        // Telefoonka Mas'uulka
+  waliRelation        String?        // e.g. "Aabe", "Walaal", "Adeer"
+  isVerified          Boolean        @default(true)
+
+  sentRequests        MatchRequest[] @relation("SentRequests")
+  receivedRequests    MatchRequest[] @relation("ReceivedRequests")
+
+  createdAt           DateTime       @default(now())
+  updatedAt           DateTime       @updatedAt
+}
+
+model MatchRequest {
+  id         String        @id @default(uuid())
+  senderId   String
+  receiverId String
+  sender     Profile       @relation("SentRequests", fields: [senderId], references: [id], onDelete: Cascade)
+  receiver   Profile       @relation("ReceivedRequests", fields: [receiverId], references: [id], onDelete: Cascade)
+  status     RequestStatus @default(PENDING)
+  message    String?       @db.Text
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+
+  messages   DirectMessage[]
+}
+
+model DirectMessage {
+  id             String       @id @default(uuid())
+  matchRequestId String
+  matchRequest   MatchRequest @relation(fields: [matchRequestId], references: [id], onDelete: Cascade)
+  senderId       String
+  content        String       @db.Text
+  createdAt      DateTime     @default(now())
+}
+
+model ReferralUser {
+  id                     String          @id @default(uuid())
+  phone                  String          @unique
+  password               String?         // User Password / Secret PIN
+  referralCode           String          @unique
+  referredBy             String?         // Code-ka qofkii soo kaxeeyey
+  source                 String?         // Xagee link-ga ka heshay (WhatsApp, Facebook, Telegram, TikTok, iwm)
+  appDownloaded          Boolean         @default(false)
+  facebookFollowed       Boolean         @default(false)
+  clicksCount            Int             @default(0)
+  uniqueClicksCount      Int             @default(0)
+  returningClicksCount   Int             @default(0)
+  registeredReferralsCount Int           @default(0)
+  luckyNumber            Int?            // Lambarka Baqti-Nasiibka (1 ilaa 100)
+  isLuckyNumberLocked    Boolean         @default(false) // Qofku hal mar kaliya ayuu dooran karaa, kadib waa la xirayaa
+  isWinner               Boolean         @default(false) // Qofkani ma yahay guuleystaha baqti-nasiibka
+  payoutStatus           String          @default("IN_PROGRESS") // IN_PROGRESS, QUALIFIED, PAID
+  notes                  String?         @db.Text
+  createdAt              DateTime        @default(now())
+  updatedAt              DateTime        @updatedAt
+
+  clicks                 ReferralClick[]
+}
+
+model ReferralClick {
+  id             String        @id @default(uuid())
+  referralCode   String
+  referralUser   ReferralUser  @relation(fields: [referralCode], references: [referralCode], onDelete: Cascade)
+  visitorIp      String?
+  userAgent      String?
+  visitorId      String?
+  isNewVisitor   Boolean       @default(true)
+  createdAt      DateTime      @default(now())
+}
+
+model CampaignSettings {
+  id                   String        @id @default("default")
+  appDownloadUrl       String        @default("https://play.google.com/store/apps/details?id=com.calafdoon.app")
+  facebookUrl          String        @default("https://facebook.com/calafdoon")
+  telegramUrl          String?       @default("https://t.me/calafdoon")
+  rewardAmount         String        @default("200")
+  targetCount          Int           @default(200)
+  totalLikes           Int           @default(26481)
+  totalShares          Int           @default(4820)
+  campaignStartTime    String?       @default("08:00 AM")
+  campaignEndTime      String?       @default("11:59 PM")
+  countdownHours       Int           @default(14)
+  countdownMinutes     Int           @default(59)
+  timerEndIso          String?
+  winningLuckyNumber   Int?          // Lambarka Guuleystaha Baqti-nasiibka (1 ilaa 100 ee Admin-ku geliyo)
+  luckyDrawStatus      String        @default("PENDING") // PENDING, DRAWN
+  luckyDrawWinnerPhone String?       // Telefoonka qofka guuleystay
+  luckyDrawAnnounced   Boolean       @default(false)
+  drawStartDate        String?       // Taariikhda Bilowga Baqti-nasiibka (Date Picker)
+  drawEndDate          String?       // Taariikhda Dhammaadka Baqti-nasiibka (Date Picker)
+  isExpired            Boolean       @default(false) // Waqtigu markuu dhaco
+  isCampaignActive     Boolean       @default(true)  // Ololaha ma firfircoon yahay mise waa la xiray
+  updatedAt            DateTime      @updatedAt
+}
+
+model CampaignComment {
+  id             String        @id @default(uuid())
+  name           String
+  comment        String        @db.Text
+  likes          Int           @default(1)
+  createdAt      DateTime      @default(now())
+}
