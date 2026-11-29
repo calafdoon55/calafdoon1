@@ -49,7 +49,7 @@ app.get('/', (_req, res) => {
 // Comprehensive Health & Database Check
 app.get('/health', async (_req, res) => {
   try {
-    await prisma.$queryRaw`SELECT 1`;
+    await prisma.$runCommandRaw({ ping: 1 });
     res.json({
       status: 'ok',
       service: 'Calafdoon Backend API (MVC)',

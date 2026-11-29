@@ -3,7 +3,7 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "mongodb"
   url      = env("DATABASE_URL")
 }
 
@@ -31,7 +31,7 @@ enum RequestStatus {
 }
 
 model Profile {
-  id                  String         @id @default(uuid())
+  id                  String         @id @default(auto()) @map("_id") @db.ObjectId
   fullName            String
   gender              Gender
   age                 Int
@@ -55,8 +55,8 @@ model Profile {
   clanHeritage        String?        // Dhaqanka/Beesha (Optional, dadka qaar waxay doorbidaan xog-wadaag)
 
   // Qofka iyo Hadafka
-  aboutMe             String         @db.Text
-  partnerExpectations String         @db.Text
+  aboutMe             String
+  partnerExpectations String
 
   // Privacy & Wali
   photoUrl            String?
@@ -74,13 +74,13 @@ model Profile {
 }
 
 model MatchRequest {
-  id         String        @id @default(uuid())
-  senderId   String
-  receiverId String
+  id         String        @id @default(auto()) @map("_id") @db.ObjectId
+  senderId   String        @db.ObjectId
+  receiverId String        @db.ObjectId
   sender     Profile       @relation("SentRequests", fields: [senderId], references: [id], onDelete: Cascade)
   receiver   Profile       @relation("ReceivedRequests", fields: [receiverId], references: [id], onDelete: Cascade)
   status     RequestStatus @default(PENDING)
-  message    String?       @db.Text
+  message    String?
   createdAt  DateTime      @default(now())
   updatedAt  DateTime      @updatedAt
 
@@ -88,16 +88,16 @@ model MatchRequest {
 }
 
 model DirectMessage {
-  id             String       @id @default(uuid())
-  matchRequestId String
+  id             String       @id @default(auto()) @map("_id") @db.ObjectId
+  matchRequestId String       @db.ObjectId
   matchRequest   MatchRequest @relation(fields: [matchRequestId], references: [id], onDelete: Cascade)
   senderId       String
-  content        String       @db.Text
+  content        String
   createdAt      DateTime     @default(now())
 }
 
 model ReferralUser {
-  id                     String          @id @default(uuid())
+  id                     String          @id @default(auto()) @map("_id") @db.ObjectId
   phone                  String          @unique
   password               String?         // User Password / Secret PIN
   referralCode           String          @unique
@@ -113,7 +113,7 @@ model ReferralUser {
   isLuckyNumberLocked    Boolean         @default(false) // Qofku hal mar kaliya ayuu dooran karaa, kadib waa la xirayaa
   isWinner               Boolean         @default(false) // Qofkani ma yahay guuleystaha baqti-nasiibka
   payoutStatus           String          @default("IN_PROGRESS") // IN_PROGRESS, QUALIFIED, PAID
-  notes                  String?         @db.Text
+  notes                  String?
   createdAt              DateTime        @default(now())
   updatedAt              DateTime        @updatedAt
 
@@ -121,7 +121,7 @@ model ReferralUser {
 }
 
 model ReferralClick {
-  id             String        @id @default(uuid())
+  id             String        @id @default(auto()) @map("_id") @db.ObjectId
   referralCode   String
   referralUser   ReferralUser  @relation(fields: [referralCode], references: [referralCode], onDelete: Cascade)
   visitorIp      String?
@@ -132,7 +132,7 @@ model ReferralClick {
 }
 
 model CampaignSettings {
-  id                   String        @id @default("default")
+  id                   String        @id @map("_id")
   appDownloadUrl       String        @default("https://play.google.com/store/apps/details?id=com.calafdoon.app")
   facebookUrl          String        @default("https://facebook.com/calafdoon")
   telegramUrl          String?       @default("https://t.me/calafdoon")
@@ -157,9 +157,9 @@ model CampaignSettings {
 }
 
 model CampaignComment {
-  id             String        @id @default(uuid())
+  id             String        @id @default(auto()) @map("_id") @db.ObjectId
   name           String
-  comment        String        @db.Text
+  comment        String
   likes          Int           @default(1)
   createdAt      DateTime      @default(now())
 }

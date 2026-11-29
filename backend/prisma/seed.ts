@@ -232,7 +232,22 @@ async function main() {
     await prisma.profile.create({ data: p });
   }
 
-  console.log(`Successfully seeded ${profiles.length} profiles into Calafdoon!`);
+  await prisma.campaignSettings.upsert({
+    where: { id: 'default' },
+    update: {},
+    create: {
+      id: 'default',
+      appDownloadUrl: 'https://play.google.com/store/apps/details?id=app.calafdoon.so',
+      facebookUrl: 'https://www.facebook.com/share/197rU6G3BX/',
+      telegramUrl: 'https://t.me/calafdoon',
+      rewardAmount: '2000',
+      targetCount: 200,
+      totalLikes: 26481,
+      totalShares: 4820,
+    },
+  });
+
+  console.log(`Successfully seeded ${profiles.length} profiles and default campaign settings into Calafdoon!`);
 }
 
 main()
