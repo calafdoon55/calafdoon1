@@ -1,63 +1,25 @@
 'use client';
 
-import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import { translations, Language } from '@/lib/translations';
+import React, { createContext, useContext, useEffect, useState } from 'react';
+import { Language } from '@/lib/translations';
+import { useLanguageStore } from '@/store/useLanguageStore';
 
 interface LanguageContextType {
   language: Language;
   setLanguage: (lang: Language) => void;
   toggleLanguage: () => void;
-  t: (key: string, fallback?: string) => string;
+  t: (key: string) => string;
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
-const STORAGE_KEY = 'calafdoon_lang';
-
-export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguageState] = useState<Language>('so');
-  const [isMounted, setIsMounted] = useState(false);
+export function LanguageProvider({ children }: { children: React.ReactNode }) {
+  const { language, setLanguage, toggleLanguage, t } = useLanguageStore();
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    setIsMounted(true);
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY) as Language | null;
-      if (saved === 'so' || saved === 'en') {
-        setLanguageState(saved);
-      }
-    } catch {
-      // ignore localStorage errors (e.g. private browsing)
-    }
+    setMounted(true);
   }, []);
-
-  const setLanguage = (lang: Language) => {
-    setLanguageState(lang);
-    try {
-      localStorage.setItem(STORAGE_KEY, lang);
-    } catch {
-      // ignore
-    }
-  };
-
-  const toggleLanguage = () => {
-    const nextLang = language === 'so' ? 'en' : 'so';
-    setLanguage(nextLang);
-  };
-
-  const t = (key: string, fallback?: string): string => {
-    const entry = translations[key];
-    if (entry && entry[language]) {
-      return entry[language];
-    }
-    if (fallback !== undefined) {
-      return fallback;
-    }
-    // Fallback to Somali if English key is missing, or return key
-    if (entry && entry['so']) {
-      return entry['so'];
-    }
-    return key;
-  };
 
   return (
     <LanguageContext.Provider value={{ language, setLanguage, toggleLanguage, t }}>
@@ -67,25 +29,11 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 }
 
 export function useLanguage() {
+  const store = useLanguageStore();
   const context = useContext(LanguageContext);
-  if (!context) {
-    // Provide a safe fallback if used outside Provider
-    return {
-      language: 'so' as Language,
-      setLanguage: () => {},
-      toggleLanguage: () => {},
-      t: (key: string, fallback?: string) => {
-        const entry = translations[key];
-        return (entry && entry['so']) || fallback || key;
-      },
-    };
-  }
-  return context;
+  return context || store;
 }
 
-/**
- * Modern, responsive Language Switcher component
- */
 export function LanguageSwitcher({
   className = '',
   minimal = false,
@@ -94,53 +42,82 @@ export function LanguageSwitcher({
   minimal?: boolean;
 }) {
   const { language, setLanguage } = useLanguage();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  if (!mounted) {
+    return (
+      <div
+        className={`flex items-center space-x-1 bg-white/10 backdrop-blur-md rounded-xl p-1 border border-white/20 ${className}`}
+      >
+        <span className="px-2.5 py-1 text-xs font-bold rounded-lg bg-white text-emerald-800 shadow-sm">
+          🇸🇴 SO
+        </span>
+      </div>
+    );
+  }
 
   if (minimal) {
     return (
-      <button
-        onClick={() => setLanguage(language === 'so' ? 'en' : 'so')}
-        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border transition-all duration-200 shadow-sm ${
-          language === 'so'
-            ? 'bg-emerald-50 text-emerald-800 border-emerald-300 hover:bg-emerald-100'
-            : 'bg-blue-50 text-blue-800 border-blue-300 hover:bg-blue-100'
-        } ${className}`}
-        title={language === 'so' ? 'Switch to English' : 'U beddel Soomaali'}
+      <div
+        className={`inline-flex items-center space-x-1 bg-gray-100 rounded-lg p-0.5 border border-gray-200 ${className}`}
       >
-        <span>{language === 'so' ? '🇸🇴 SO' : '🇬🇧 EN'}</span>
-        <span className="text-[10px] opacity-75">
-          ({language === 'so' ? 'English' : 'Soomaali'})
-        </span>
-      </button>
+        <button
+          type="button"
+          onClick={() => setLanguage('so')}
+          className={`px-2 py-0.5 text-xs font-bold rounded transition-all ${
+            language === 'so'
+              ? 'bg-emerald-600 text-white shadow-sm'
+              : 'text-gray-500 hover:text-gray-800'
+          }`}
+        >
+          🇸🇴 SO
+        </button>
+        <button
+          type="button"
+          onClick={() => setLanguage('en')}
+          className={`px-2 py-0.5 text-xs font-bold rounded transition-all ${
+            language === 'en'
+              ? 'bg-emerald-600 text-white shadow-sm'
+              : 'text-gray-500 hover:text-gray-800'
+          }`}
+        >
+          🇬🇧 EN
+        </button>
+      </div>
     );
   }
 
   return (
     <div
-      className={`inline-flex items-center bg-slate-100/90 dark:bg-slate-800/80 p-0.5 rounded-full border border-slate-200 dark:border-slate-700 shadow-inner ${className}`}
+      className={`inline-flex items-center space-x-1 bg-emerald-950/40 backdrop-blur-md rounded-xl p-1 border border-emerald-500/30 shadow-sm ${className}`}
     >
       <button
         type="button"
         onClick={() => setLanguage('so')}
-        className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold transition-all duration-150 ${
+        className={`px-2.5 py-1 text-xs font-bold rounded-lg transition-all flex items-center space-x-1 ${
           language === 'so'
-            ? 'bg-emerald-600 text-white shadow-sm'
-            : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
+            ? 'bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-md shadow-emerald-900/30 scale-105'
+            : 'text-emerald-100 hover:text-white hover:bg-white/10'
         }`}
       >
-        <span className="text-sm">🇸🇴</span>
-        <span>Soomaali</span>
+        <span>🇸🇴</span>
+        <span>SO</span>
       </button>
       <button
         type="button"
         onClick={() => setLanguage('en')}
-        className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold transition-all duration-150 ${
+        className={`px-2.5 py-1 text-xs font-bold rounded-lg transition-all flex items-center space-x-1 ${
           language === 'en'
-            ? 'bg-emerald-600 text-white shadow-sm'
-            : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
+            ? 'bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-md shadow-emerald-900/30 scale-105'
+            : 'text-emerald-100 hover:text-white hover:bg-white/10'
         }`}
       >
-        <span className="text-sm">🇬🇧</span>
-        <span>English</span>
+        <span>🇬🇧</span>
+        <span>EN</span>
       </button>
     </div>
   );
