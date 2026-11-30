@@ -7,7 +7,10 @@ const nextConfig = {
     ignoreBuildErrors: false,
   },
   async rewrites() {
-    const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
+    const apiUrl =
+      process.env.NEXT_PUBLIC_API_URL ||
+      process.env.NEXT_PUBLIC_BACKEND_URL ||
+      'https://octopus-app-rdvdi.ondigitalocean.app';
     return [
       {
         source: '/api/:path*',
