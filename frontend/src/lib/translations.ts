@@ -100,7 +100,7 @@ export const translations: Translations = {
   // Lucky Number Modal
   'luckyModal.title': { so: 'Dooro Lambarkaaga Nasiibka (1 - 100)', en: 'Choose Your Lucky Number (1 - 100)' },
   'luckyModal.note': { so: '⚠️ Digniin: Waxaad haysataa 1 JAANIS oo kaliya! Marka aad xaqiijiso lambarkan dib dambe uma beddeli kartid.', en: '⚠️ Notice: You have ONLY 1 CHANCE! Once confirmed, this number is permanently locked.' },
-  'luckyModal.inputLabel': { so: 'Gali Lambar (1 ilaa 100):', en: 'Enter Number (1 to 100):' },
+  'luckyModal.inputLabel': { so: 'Gali Lambar (0 ilaa 100):', en: 'Enter Number (0 to 100):' },
   'luckyModal.randomBtn': { so: '🎲 Nambar Nasiib ah (Random)', en: '🎲 Pick Random Number' },
   'luckyModal.popular': { so: 'Lambarrada Caanka ah:', en: 'Popular Picks:' },
   'luckyModal.confirmBtn': { so: '🔒 Xaqiiji & Xir Lambarkan', en: '🔒 Confirm & Lock This Number' },

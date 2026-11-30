@@ -19,7 +19,7 @@ router.post('/admin-login', adminLoginLimiter, ReferralController.adminLogin);
 router.get('/settings', ReferralController.getSettings);
 router.post('/settings', ReferralController.updateSettings);
 
-// Lucky Draw (Baqti-Nasiib 1-100)
+// Lucky Draw (Baqti-Nasiib 0-100)
 router.get('/lucky-draw/candidates', ReferralController.getLuckyCandidates);
 router.post('/lucky-draw/draw', ReferralController.drawWinner);
 router.post('/lucky-draw/reset', ReferralController.resetLuckyDraw);

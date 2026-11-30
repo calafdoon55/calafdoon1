@@ -619,19 +619,19 @@ export class ReferralService {
   }
 
   /**
-   * User: Pick or update custom Lucky Draw number (1-100)
+   * User: Pick or update custom Lucky Draw number (0-100)
    * Rule: Once chosen or assigned, user CANNOT change it again (isLuckyNumberLocked: true)
    */
   static async updateUserLuckyNumber(phone: string, luckyNumber: number) {
-    if (luckyNumber < 1 || luckyNumber > 100) {
-      throw new Error('Lambarka baqti-nasiibku waa inuu u dhaxeeyaa 1 ilaa 100');
+    if (luckyNumber < 0 || luckyNumber > 100) {
+      throw new Error('Lambarka baqti-nasiibku waa inuu u dhaxeeyaa 0 ilaa 100');
     }
     const cleanPhone = phone.replace(/[^0-9]/g, '');
     const user = await prisma.referralUser.findUnique({
       where: { phone: cleanPhone },
     });
     if (!user) throw new Error('Macmiilka lama helin');
-    if (user.isLuckyNumberLocked && user.luckyNumber) {
+    if (user.isLuckyNumberLocked && user.luckyNumber !== null && user.luckyNumber !== undefined) {
       throw new Error('Lambarka baqti-nasiibka mar haddii la doorto lama bedeli karo (Waa xiran yahay)!');
     }
 
@@ -668,8 +668,11 @@ export class ReferralService {
 
     const mapped = candidates.map((c) => ({
       ...c,
-      isExactMatch: winningNumber ? c.luckyNumber === winningNumber : false,
-      distanceFromWinning: winningNumber && c.luckyNumber ? Math.abs(c.luckyNumber - winningNumber) : 999,
+      isExactMatch: winningNumber !== undefined ? c.luckyNumber === winningNumber : false,
+      distanceFromWinning:
+        winningNumber !== undefined && c.luckyNumber !== null && c.luckyNumber !== undefined
+          ? Math.abs(c.luckyNumber - winningNumber)
+          : 999,
     }));
 
     // Tie-breaker Sorting:
@@ -703,8 +706,8 @@ export class ReferralService {
     drawEndDate?: string,
     rewardAmount?: string
   ) {
-    if (winningNumber < 1 || winningNumber > 100) {
-      throw new Error('Lambarka baqti-nasiibka waa inuu u dhaxeeyaa 1 ilaa 100');
+    if (winningNumber < 0 || winningNumber > 100) {
+      throw new Error('Lambarka baqti-nasiibka waa inuu u dhaxeeyaa 0 ilaa 100');
     }
 
     const currentSettings = await this.getCampaignSettings();

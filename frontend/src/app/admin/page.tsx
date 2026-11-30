@@ -971,7 +971,7 @@ export default function AdminDashboardPage() {
                       <th className="py-3.5 px-4">Clicks</th>
                       <th className="py-3.5 px-4">Referrals ({data?.settings?.targetCount || 200} Target)</th>
                       <th className="py-3.5 px-4">Shardi 1 & 3</th>
-                      <th className="py-3.5 px-4">Baqti-Nasiib (#1-100)</th>
+                      <th className="py-3.5 px-4">Baqti-Nasiib (#0-100)</th>
                       <th className="py-3.5 px-4">Xaaladda Payout</th>
                       <th className="py-3.5 px-4 text-right">Ficilka Admin</th>
                     </tr>
@@ -1369,7 +1369,7 @@ export default function AdminDashboardPage() {
                     Maamulka Ololaha, Saacadda, Linkiyada & Baqti-Nasiibka
                   </h3>
                   <p className="text-xs text-slate-400 mt-1 max-w-2xl leading-relaxed">
-                    Halkan waxaad hal meel kaga maamulaysaa dhammaan linkiyada app-ka, tirada shardiga (100, 200, 300), saacadda ololaha (Hal Timer oo Midaysan), lambarka guusha (1-100), iyo qadarka abaalmarinta ($1 ilaa $3000).
+                    Halkan waxaad hal meel kaga maamulaysaa dhammaan linkiyada app-ka, tirada shardiga (100, 200, 300), saacadda ololaha (Hal Timer oo Midaysan), lambarka guusha (0-100), iyo qadarka abaalmarinta ($1 ilaa $3000).
                   </p>
                 </div>
 
@@ -1377,14 +1377,14 @@ export default function AdminDashboardPage() {
                   <button
                     type="button"
                     onClick={() => {
-                      const rnd = Math.floor(Math.random() * 100) + 1;
+                      const rnd = Math.floor(Math.random() * 101);
                       setAdminLuckyNumber(rnd);
                       fetchCandidates(rnd);
                     }}
                     className="px-4 py-2.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold text-xs flex items-center gap-2 transition-all shrink-0 cursor-pointer shadow-xs"
                   >
                     <Dice5 className="w-4 h-4 text-amber-400" />
-                    <span>🎲 Dooro Random (1-100)</span>
+                    <span>🎲 Dooro Random (0-100)</span>
                   </button>
                 </div>
               </div>
@@ -1399,14 +1399,14 @@ export default function AdminDashboardPage() {
                   </h4>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {/* Winning Number (1 - 100) */}
+                    {/* Winning Number (0 - 100) */}
                     <div className="bg-slate-900/90 p-4 rounded-2xl border border-slate-800 space-y-2">
                       <label className="block text-xs font-bold text-amber-300 flex items-center justify-between">
-                        <span>Lambarka Guusha (1 - 100) *</span>
+                        <span>Lambarka Guusha (0 - 100) *</span>
                         <button
                           type="button"
                           onClick={() => {
-                            const rnd = Math.floor(Math.random() * 100) + 1;
+                            const rnd = Math.floor(Math.random() * 101);
                             setAdminLuckyNumber(rnd);
                             fetchCandidates(rnd);
                           }}
@@ -1418,11 +1418,11 @@ export default function AdminDashboardPage() {
                       </label>
                       <input
                         type="number"
-                        min={1}
+                        min={0}
                         max={100}
                         value={adminLuckyNumber}
                         onChange={(e) => {
-                          const val = Math.max(1, Math.min(100, Number(e.target.value) || 1));
+                          const val = Math.max(0, Math.min(100, Number(e.target.value) || 0));
                           setAdminLuckyNumber(val);
                           fetchCandidates(val);
                         }}
