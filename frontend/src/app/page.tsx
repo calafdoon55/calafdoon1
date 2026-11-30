@@ -1331,7 +1331,7 @@ export default function CampaignPage() {
                                           </>
                                         ) : (
                                           <>
-                                            Waxaad haysataa <strong>1 JAANIS</strong> oo aad ku doorato lambarkaaga nasiibka (0 ilaa 100). Marka aad xaqiijiso waa la xirayaa dibna looma bedeli karo. Guuleystaha waxaa si toos ah loogu dhawaaqi doonaa <strong>marka saacaddu ay dhammaato!</strong>
+                                            Waxaad haysataa <strong>1 JAANIS</strong> oo aad ku doorato lambarkaaga nasiibka (0 ilaa 10,000). Marka aad xaqiijiso waa la xirayaa dibna looma bedeli karo. Guuleystaha waxaa si toos ah loogu dhawaaqi doonaa <strong>marka saacaddu ay dhammaato!</strong>
                                           </>
                                         )}
                                       </span>
@@ -1989,11 +1989,11 @@ export default function CampaignPage() {
               <p className="text-xs text-slate-600 mt-1">
                 {language === 'en' ? (
                   <>
-                    Enter a number between <strong>0 and 100</strong>. You have <strong>1 chance</strong> only!
+                    Enter a number between <strong>0 and 10,000</strong>. You have <strong>1 chance</strong> only!
                   </>
                 ) : (
                   <>
-                    Geli lambar aad jeceshahay oo u dhexeeya <strong>0 ilaa 100</strong>. Waxaad haysataa <strong>1 fursad</strong> oo keliya!
+                    Geli lambar aad jeceshahay oo u dhexeeya <strong>0 ilaa 10,000</strong>. Waxaad haysataa <strong>1 fursad</strong> oo keliya!
                   </>
                 )}
               </p>
@@ -2024,14 +2024,14 @@ export default function CampaignPage() {
                 <input
                   type="number"
                   min={0}
-                  max={100}
+                  max={10000}
                   value={customLuckyInput}
-                  onChange={(e) => setCustomLuckyInput(Math.max(0, Math.min(100, Number(e.target.value) || 0)))}
-                  className="w-28 px-4 py-3 text-center text-3xl font-black font-mono rounded-2xl border-2 border-amber-400 text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500 shadow-inner"
+                  onChange={(e) => setCustomLuckyInput(Math.max(0, Math.min(10000, Number(e.target.value) || 0)))}
+                  className="w-32 px-4 py-3 text-center text-3xl font-black font-mono rounded-2xl border-2 border-amber-400 text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500 shadow-inner"
                 />
                 <button
                   type="button"
-                  onClick={() => setCustomLuckyInput(Math.floor(Math.random() * 101))}
+                  onClick={() => setCustomLuckyInput(Math.floor(Math.random() * 10001))}
                   className="px-3.5 py-3 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs flex items-center gap-1.5 transition-all cursor-pointer shadow-xs"
                   title={language === 'en' ? 'Pick Random' : 'Dooro Random'}
                 >
@@ -2042,7 +2042,7 @@ export default function CampaignPage() {
 
               {/* Quick Preset Number Chips */}
               <div className="flex items-center justify-center gap-1.5 flex-wrap">
-                {[0, 7, 10, 14, 21, 33, 42, 50, 77, 88, 99, 100].map((num) => (
+                {[0, 7, 77, 100, 500, 1000, 2026, 5000, 7777, 10000].map((num) => (
                   <button
                     key={num}
                     type="button"
