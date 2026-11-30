@@ -1,7 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, Suspense } from 'react';
-import { useSearchParams } from 'next/navigation';
+import React, { useState, useEffect } from 'react';
 import {
   Download,
   Share2,
@@ -117,10 +116,17 @@ const INITIAL_COMMENTS: CommentItem[] = [
   },
 ];
 
-function CampaignContent() {
+export default function CampaignPage() {
   const { language, t } = useLanguage();
-  const searchParams = useSearchParams();
-  const refCodeFromUrl = searchParams.get('ref') || '';
+  const [refCodeFromUrl, setRefCodeFromUrl] = useState('');
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      const ref = params.get('ref');
+      if (ref) setRefCodeFromUrl(ref);
+    }
+  }, []);
 
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
@@ -2076,13 +2082,5 @@ function CampaignContent() {
         </div>
       )}
     </div>
-  );
-}
-
-export default function CampaignPage() {
-  return (
-    <Suspense fallback={<div className="p-8 text-center text-sm font-semibold text-white">Soo rarayaa...</div>}>
-      <CampaignContent />
-    </Suspense>
   );
 }
