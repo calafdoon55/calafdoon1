@@ -7,14 +7,10 @@ const nextConfig = {
     ignoreBuildErrors: false,
   },
   async rewrites() {
-    const apiUrl =
-      process.env.NEXT_PUBLIC_API_URL ||
-      process.env.NEXT_PUBLIC_BACKEND_URL ||
-      'https://octopus-app-rdvdi.ondigitalocean.app';
     return [
       {
         source: '/api/:path*',
-        destination: `${apiUrl}/api/:path*`,
+        destination: 'https://octopus-app-rdvdi.ondigitalocean.app/api/:path*',
       },
     ];
   },
