@@ -4,8 +4,8 @@
   "private": true,
   "main": "dist/server.js",
   "scripts": {
-    "postinstall": "prisma generate",
-    "build": "prisma generate && tsc",
+    "postinstall": "DATABASE_URL=\"mongodb+srv://raxayejclk_db_user:WMLdIvjCFSm0DndD@cluster0.fspljg5.mongodb.net/calafdoon?retryWrites=true&w=majority\" prisma generate",
+    "build": "DATABASE_URL=\"mongodb+srv://raxayejclk_db_user:WMLdIvjCFSm0DndD@cluster0.fspljg5.mongodb.net/calafdoon?retryWrites=true&w=majority\" prisma generate && tsc",
     "start": "node dist/server.js",
     "dev": "tsx watch src/server.ts",
     "db:push": "prisma db push",
@@ -27,4 +27,3 @@
     "typescript": "^5.7.2"
   }
 }
-

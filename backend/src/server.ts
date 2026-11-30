@@ -8,7 +8,7 @@ import profileRoutes from './routes/profileRoutes.js';
 dotenv.config();
 
 const app = express();
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 8080;
 
 // Enable reverse proxy trust (for Nginx, Docker, Cloudflare, Heroku, Render, Railway)
 app.set('trust proxy', 1);
