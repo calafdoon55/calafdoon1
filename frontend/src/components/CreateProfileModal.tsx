@@ -1,8 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { CreateProfileInput } from '@/models/types';
-import { Gender, MaritalStatus, ReligiousLevel } from '@prisma/client';
+import { CreateProfileInput, Gender, MaritalStatus, ReligiousLevel } from '@/models/types';
 import { X, Heart } from 'lucide-react';
 
 interface CreateProfileModalProps {

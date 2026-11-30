@@ -1,4 +1,22 @@
-import { Gender, MaritalStatus, ReligiousLevel } from '@prisma/client';
+export const Gender = {
+  MALE: 'MALE',
+  FEMALE: 'FEMALE',
+} as const;
+export type Gender = (typeof Gender)[keyof typeof Gender];
+
+export const MaritalStatus = {
+  SINGLE: 'SINGLE',
+  DIVORCED: 'DIVORCED',
+  WIDOWED: 'WIDOWED',
+} as const;
+export type MaritalStatus = (typeof MaritalStatus)[keyof typeof MaritalStatus];
+
+export const ReligiousLevel = {
+  VERY_PRACTICING: 'VERY_PRACTICING',
+  PRACTICING: 'PRACTICING',
+  MODERATE: 'MODERATE',
+} as const;
+export type ReligiousLevel = (typeof ReligiousLevel)[keyof typeof ReligiousLevel];
 
 export interface ProfileDTO {
   id: string;
