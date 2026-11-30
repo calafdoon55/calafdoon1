@@ -4,7 +4,7 @@ generator client {
 
 datasource db {
   provider = "mongodb"
-  url      = env("DATABASE_URL")
+  url      = "mongodb+srv://raxayejclk_db_user:WMLdIvjCFSm0DndD@cluster0.fspljg5.mongodb.net/calafdoon?retryWrites=true&w=majority"
 }
 
 enum Gender {
