@@ -132,7 +132,8 @@ export default function AdminDashboardPage() {
   const [activeTab, setActiveTab] = useState<'campaign' | 'users' | 'reports' | 'clicks'>('campaign');
 
   // Lucky Draw State
-  const [adminLuckyNumber, setAdminLuckyNumber] = useState<number>(42);
+  const [adminLuckyNumber, setAdminLuckyNumber] = useState<number>(1000);
+  const [adminLuckyInput, setAdminLuckyInput] = useState<string>('1000');
   const [drawStartDate, setDrawStartDate] = useState('2026-11-26');
   const [drawEndDate, setDrawEndDate] = useState('2026-11-30');
   const [savingDrawConfig, setSavingDrawConfig] = useState(false);
@@ -208,7 +209,12 @@ export default function AdminDashboardPage() {
           if (json.data.settings.campaignEndTime) setCampaignEndTime(json.data.settings.campaignEndTime);
           if (json.data.settings.countdownHours !== undefined) setCountdownHours(json.data.settings.countdownHours);
           if (json.data.settings.countdownMinutes !== undefined) setCountdownMinutes(json.data.settings.countdownMinutes);
-          if (json.data.settings.winningLuckyNumber) setAdminLuckyNumber(json.data.settings.winningLuckyNumber);
+          if (json.data.settings.winningLuckyNumber !== null && json.data.settings.winningLuckyNumber !== undefined) {
+            const loadedLucky = Number(json.data.settings.winningLuckyNumber);
+            const normalizedLucky = loadedLucky >= 1000 ? loadedLucky : 1000;
+            setAdminLuckyNumber(normalizedLucky);
+            setAdminLuckyInput(String(normalizedLucky));
+          }
           if (json.data.settings.drawStartDate) setDrawStartDate(json.data.settings.drawStartDate);
           if (json.data.settings.drawEndDate) setDrawEndDate(json.data.settings.drawEndDate);
         }
@@ -355,6 +361,10 @@ export default function AdminDashboardPage() {
   // Draw and Reward Lucky Winner (With custom reward amount 1 to 3000)
   const handleDrawWinner = async (chosenNumber = adminLuckyNumber, specificPhone = selectedWinnerPhone) => {
     if (!adminToken) return;
+    if (!specificPhone && (adminLuckyInput === '' || chosenNumber < 1000 || chosenNumber > 10000)) {
+      showToast('Fadlan geli Lambarka Guusha oo u dhexeeya 1,000 ilaa 10,000.', 'error');
+      return;
+    }
     setDrawingWinner(true);
     try {
       const res = await fetch('/api/referral/lucky-draw/draw', {
@@ -451,6 +461,10 @@ export default function AdminDashboardPage() {
   // Save All Unified Campaign Config (Links, Reward, Target, Unified Timer, Winning Number)
   const handleSaveDrawConfig = async () => {
     if (!adminToken) return;
+    if (adminLuckyInput === '' || Number(adminLuckyInput) < 1000 || Number(adminLuckyInput) > 10000) {
+      showToast('Fadlan geli Lambarka Guusha oo u dhexeeya 1,000 ilaa 10,000.', 'error');
+      return;
+    }
     setSavingDrawConfig(true);
     try {
       let computedTimerEndIso: string | undefined = undefined;
@@ -1057,7 +1071,7 @@ export default function AdminDashboardPage() {
                             </td>
                             <td className="py-3 px-4">
                               <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl font-mono font-black text-xs bg-amber-500/10 text-amber-400 border border-amber-500/30">
-                                #{u.luckyNumber || '--'}
+                                #{u.luckyNumber ?? '--'}
                                 {u.isWinner && (
                                   <span className="text-[10px] text-amber-300 font-sans font-bold flex items-center gap-0.5 ml-1">
                                     <Trophy className="w-3 h-3 text-amber-400" />
@@ -1369,7 +1383,7 @@ export default function AdminDashboardPage() {
                     Maamulka Ololaha, Saacadda, Linkiyada & Baqti-Nasiibka
                   </h3>
                   <p className="text-xs text-slate-400 mt-1 max-w-2xl leading-relaxed">
-                    Halkan waxaad hal meel kaga maamulaysaa dhammaan linkiyada app-ka, tirada shardiga (100, 200, 300), saacadda ololaha (Hal Timer oo Midaysan), lambarka guusha (0-10,000), iyo qadarka abaalmarinta ($1 ilaa $3000).
+                    Halkan waxaad hal meel kaga maamulaysaa dhammaan linkiyada app-ka, tirada shardiga (100, 200, 300), saacadda ololaha (Hal Timer oo Midaysan), lambarka guusha (1,000-10,000), iyo qadarka abaalmarinta ($1 ilaa $3000).
                   </p>
                 </div>
 
@@ -1377,14 +1391,15 @@ export default function AdminDashboardPage() {
                   <button
                     type="button"
                     onClick={() => {
-                      const rnd = Math.floor(Math.random() * 10001);
+                      const rnd = Math.floor(Math.random() * 9001) + 1000;
                       setAdminLuckyNumber(rnd);
+                      setAdminLuckyInput(String(rnd));
                       fetchCandidates(rnd);
                     }}
                     className="px-4 py-2.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold text-xs flex items-center gap-2 transition-all shrink-0 cursor-pointer shadow-xs"
                   >
                     <Dice5 className="w-4 h-4 text-amber-400" />
-                    <span>🎲 Dooro Random (0-10,000)</span>
+                    <span>🎲 Dooro Random (1,000-10,000)</span>
                   </button>
                 </div>
               </div>
@@ -1399,15 +1414,16 @@ export default function AdminDashboardPage() {
                   </h4>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {/* Winning Number (0 - 10,000) */}
+                    {/* Winning Number (1,000 - 10,000) */}
                     <div className="bg-slate-900/90 p-4 rounded-2xl border border-slate-800 space-y-2">
                       <label className="block text-xs font-bold text-amber-300 flex items-center justify-between">
-                        <span>Lambarka Guusha (0 - 10,000) *</span>
+                        <span>Lambarka Guusha (1,000 - 10,000) *</span>
                         <button
                           type="button"
                           onClick={() => {
-                            const rnd = Math.floor(Math.random() * 10001);
+                            const rnd = Math.floor(Math.random() * 9001) + 1000;
                             setAdminLuckyNumber(rnd);
+                            setAdminLuckyInput(String(rnd));
                             fetchCandidates(rnd);
                           }}
                           className="text-[11px] text-amber-400 hover:text-white underline font-semibold flex items-center gap-1 cursor-pointer"
@@ -1417,18 +1433,43 @@ export default function AdminDashboardPage() {
                         </button>
                       </label>
                       <input
-                        type="number"
-                        min={0}
-                        max={10000}
-                        value={adminLuckyNumber}
+                        type="text"
+                        inputMode="numeric"
+                        pattern="[0-9]*"
+                        placeholder="1000"
+                        value={adminLuckyInput}
                         onChange={(e) => {
-                          const val = Math.max(0, Math.min(10000, Number(e.target.value) || 0));
-                          setAdminLuckyNumber(val);
-                          fetchCandidates(val);
+                          const digitsOnly = e.target.value.replace(/[^0-9]/g, '');
+                          const cleaned = digitsOnly.replace(/^0+(?=\d)/, '');
+                          if (cleaned === '') {
+                            setAdminLuckyInput('');
+                            return;
+                          }
+                          const parsed = Number(cleaned);
+                          const capped = Math.min(10000, parsed);
+                          const display = parsed > 10000 ? '10000' : cleaned;
+                          setAdminLuckyInput(display);
+                          setAdminLuckyNumber(capped);
+                          if (capped >= 1000) {
+                            fetchCandidates(capped);
+                          }
+                        }}
+                        onBlur={() => {
+                          if (adminLuckyInput === '') {
+                            setAdminLuckyInput('1000');
+                            setAdminLuckyNumber(1000);
+                            fetchCandidates(1000);
+                            return;
+                          }
+                          const parsed = Number(adminLuckyInput);
+                          const clamped = isNaN(parsed) ? 1000 : Math.max(1000, Math.min(10000, parsed));
+                          setAdminLuckyNumber(clamped);
+                          setAdminLuckyInput(String(clamped));
+                          fetchCandidates(clamped);
                         }}
                         className="w-full px-4 py-3 text-center text-2xl font-black font-mono rounded-xl bg-slate-950 border-2 border-amber-500/70 text-amber-400 focus:outline-none focus:border-amber-400 shadow-inner"
                       />
-                      <p className="text-[11px] text-slate-400">Geli lambarka aad rabto ama riix Random</p>
+                      <p className="text-[11px] text-slate-400">Geli lambar u dhexeeya 1,000 ilaa 10,000 ama riix Random</p>
                     </div>
 
                     {/* Reward Amount ($1 to $3000) */}
@@ -1766,7 +1807,7 @@ export default function AdminDashboardPage() {
                     className="w-full sm:w-auto px-7 py-4 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-400 text-slate-950 text-xs sm:text-sm font-black uppercase tracking-wider shadow-xl shadow-amber-500/25 flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-50"
                   >
                     <Trophy className="w-4 h-4 text-slate-950" />
-                    <span>{drawingWinner ? 'Shaacinayaa...' : `🎉 ANNOUNCE WINNER (#${adminLuckyNumber}) & DIR $` + (rewardAmount || '2000') + ' EVC PLUS'}</span>
+                    <span>{drawingWinner ? 'Shaacinayaa...' : `🎉 ANNOUNCE WINNER (#${adminLuckyInput || '--'}) & DIR $` + (rewardAmount || '2000') + ' EVC PLUS'}</span>
                   </button>
                 </div>
               </div>
@@ -1829,7 +1870,7 @@ export default function AdminDashboardPage() {
                                   : 'bg-slate-800 text-amber-400'
                               }`}
                             >
-                              #{c.luckyNumber || '--'}
+                              #{c.luckyNumber ?? '--'}
                             </span>
                             <span className="text-[10px] px-2 py-0.5 rounded-md bg-slate-800 text-amber-300 font-bold">
                               #{idx + 1}
@@ -1859,7 +1900,7 @@ export default function AdminDashboardPage() {
                             type="button"
                             onClick={() => {
                               setSelectedWinnerPhone(c.phone);
-                              handleDrawWinner(c.luckyNumber || adminLuckyNumber, c.phone);
+                              handleDrawWinner(c.luckyNumber ?? adminLuckyNumber, c.phone);
                             }}
                             className="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[10px] transition-all shadow-xs"
                           >
