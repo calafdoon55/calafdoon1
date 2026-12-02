@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     siteName: 'Calafdoon',
     images: [
       {
-        url: '/calafdoon-share.jpg',
+        url: '/calafdoon-share-v2.jpg',
         width: 1200,
         height: 630,
         alt: 'Calafdoon — Ku Guuleyso Lacag EVC Plus!',
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Calafdoon — Ku Guuleyso Abaalmarin Lacag ah EVC Plus!',
     description: 'La deg App-ka, la wadaag asxaabtaada, oo dooro lambarkaaga nasiibka si aad ugu guuleysato lacag EVC Plus ah.',
-    images: ['/calafdoon-share.jpg'],
+    images: ['/calafdoon-share-v2.jpg'],
   },
 };
 
