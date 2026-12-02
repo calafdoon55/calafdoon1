@@ -1747,25 +1747,15 @@ export default function CampaignPage() {
                       </div>
                     </main>
 
-                    {/* Compact Clean Footer with Somex Logo & All Rights Reserved */}
+                    {/* Compact Clean Footer with All Rights Reserved */}
                     <footer className="w-full py-4 px-4 border-t border-slate-200 bg-slate-900 text-slate-300 box-border">
                       <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
                         <div className="flex items-center gap-2.5">
-                          <div className="w-7 h-7 rounded-lg bg-white p-1 shadow-sm flex items-center justify-center shrink-0">
-                            <img
-                              src="/somex_logo.png"
-                              alt="Somex Logo"
-                              className="w-full h-full object-contain"
-                            />
-                          </div>
-                          <div className="text-left">
-                            <span className="font-extrabold text-white text-xs tracking-wider">SOMEX</span>
-                            <span className="text-[10px] text-cyan-400 ml-1.5 font-medium">Built by SOMEX</span>
-                          </div>
+                          <span className="font-extrabold text-white text-xs tracking-wider">Calafdoon</span>
                         </div>
 
                         <div className="text-[11px] text-slate-400 font-medium text-center sm:text-right">
-                          © 2026 Somex & Calafdoon. {language === 'en' ? 'All Rights Reserved.' : 'Dhammaan xuquuqdu way dhowran tahay.'}
+                          © 2026 Calafdoon. {language === 'en' ? 'All Rights Reserved.' : 'Dhammaan xuquuqdu way dhowran tahay.'}
                         </div>
                       </div>
                     </footer>

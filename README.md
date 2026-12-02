@@ -94,4 +94,4 @@ cp frontend/.env.example frontend/.env
 ---
 
 ## 📄 Xuquuqda (License)
-© 2026 Somex & Calafdoon. All Rights Reserved.
+© 2026 Calafdoon. All Rights Reserved.
