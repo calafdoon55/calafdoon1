@@ -10,12 +10,35 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: 'Calafdoon — Madal Halal ah oo loogu talagalay Guurka Soomaalida',
-  description: 'Madasha ugu weyn ee isku-xirka gabdhaha iyo wiilasha Soomaaliyeed ee diyaar u ah guur xalaal ah, adigoo dooran kara da\'da, deegaanka, diinta, dhaqanka iyo xogta mas\'uulka (Wali).',
+  metadataBase: new URL('https://calafdoon.com'),
+  title: 'Calafdoon — Ku Guuleyso Abaalmarin Lacag ah EVC Plus!',
+  description: 'Ka qayb gal ololaha abaalmarinta Calafdoon! La deg App-ka, la wadaag asxaabtaada, oo dooro lambarkaaga nasiibka (1 - 1,000) si aad ugu guuleysato lacag EVC Plus ah.',
   manifest: '/manifest.json',
   icons: {
     icon: '/logo.png',
     apple: '/logo.png',
+  },
+  openGraph: {
+    title: 'Calafdoon — Ku Guuleyso Abaalmarin Lacag ah EVC Plus!',
+    description: 'Ka qayb gal ololaha abaalmarinta Calafdoon! La deg App-ka, la wadaag asxaabtaada, oo dooro lambarkaaga nasiibka si aad ugu guuleysato lacag EVC Plus ah.',
+    url: 'https://calafdoon.com',
+    siteName: 'Calafdoon',
+    images: [
+      {
+        url: '/calafdoon-share.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'Calafdoon — Ku Guuleyso Lacag EVC Plus!',
+      },
+    ],
+    locale: 'so_SO',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Calafdoon — Ku Guuleyso Abaalmarin Lacag ah EVC Plus!',
+    description: 'La deg App-ka, la wadaag asxaabtaada, oo dooro lambarkaaga nasiibka si aad ugu guuleysato lacag EVC Plus ah.',
+    images: ['/calafdoon-share.jpg'],
   },
 };
 
