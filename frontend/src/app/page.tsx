@@ -1577,6 +1577,11 @@ export default function CampaignPage() {
                                       <span>Facebook</span>
                                     </button>
                                   </div>
+                                  <p className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5 font-medium">
+                                    {language === 'en'
+                                      ? '💡 Tip: Wait 2 seconds in WhatsApp until the promo image appears before pressing Send!'
+                                      : '💡 Talo: Sug 2 ilbiriqsi gudaha WhatsApp inta sawirku soo baxayo ka hor inta aadan dirin!'}
+                                  </p>
                                 </div>
 
                                 {/* Task 3 */}
