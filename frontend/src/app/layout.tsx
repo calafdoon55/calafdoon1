@@ -10,7 +10,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://calafdoon.com'),
+  metadataBase: new URL('https://calafdoon-frontend.netlify.app'),
   title: 'Calafdoon — Ku Guuleyso Abaalmarin Lacag ah EVC Plus!',
   description: 'Ka qayb gal ololaha abaalmarinta Calafdoon! La deg App-ka, la wadaag asxaabtaada, oo dooro lambarkaaga nasiibka (1 - 1,000) si aad ugu guuleysato lacag EVC Plus ah.',
   manifest: '/manifest.json',
@@ -21,13 +21,15 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Calafdoon — Ku Guuleyso Abaalmarin Lacag ah EVC Plus!',
     description: 'Ka qayb gal ololaha abaalmarinta Calafdoon! La deg App-ka, la wadaag asxaabtaada, oo dooro lambarkaaga nasiibka si aad ugu guuleysato lacag EVC Plus ah.',
-    url: 'https://calafdoon.com',
+    url: 'https://calafdoon-frontend.netlify.app',
     siteName: 'Calafdoon',
     images: [
       {
-        url: '/calafdoon-share-v2.jpg',
+        url: 'https://calafdoon-frontend.netlify.app/calafdoon-share-v2.jpg',
+        secureUrl: 'https://calafdoon-frontend.netlify.app/calafdoon-share-v2.jpg',
         width: 1200,
         height: 630,
+        type: 'image/jpeg',
         alt: 'Calafdoon — Ku Guuleyso Lacag EVC Plus!',
       },
     ],
@@ -38,7 +40,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Calafdoon — Ku Guuleyso Abaalmarin Lacag ah EVC Plus!',
     description: 'La deg App-ka, la wadaag asxaabtaada, oo dooro lambarkaaga nasiibka si aad ugu guuleysato lacag EVC Plus ah.',
-    images: ['/calafdoon-share-v2.jpg'],
+    images: ['https://calafdoon-frontend.netlify.app/calafdoon-share-v2.jpg'],
   },
 };
 
