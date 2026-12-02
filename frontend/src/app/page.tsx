@@ -704,6 +704,22 @@ export default function CampaignPage() {
     const text = `Asc walaal! Shirkadda Calafdoon ayaa bixinaysa $200 oo EVC Plus ah! Ka faa'iidayso oo ku dhufo link-gan si aad app-ka ula degto: ${shareUrl}`;
     if (typeof navigator !== 'undefined' && navigator.share) {
       try {
+        // Attach the campaign promo image directly on supported mobile browsers
+        if (typeof navigator.canShare === 'function') {
+          const imgRes = await fetch('/calafdoon-share-v3.jpg');
+          if (imgRes.ok) {
+            const blob = await imgRes.blob();
+            const file = new File([blob], 'calafdoon-evc-plus.jpg', { type: 'image/jpeg' });
+            if (navigator.canShare({ files: [file] })) {
+              await navigator.share({
+                title: 'Calafdoon Ololaha $200 EVC Plus',
+                text,
+                files: [file],
+              });
+              return;
+            }
+          }
+        }
         await navigator.share({ title: `Calafdoon Ololaha $200 EVC Plus`, text, url: shareUrl });
         return;
       } catch { }

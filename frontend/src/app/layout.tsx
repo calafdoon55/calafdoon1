@@ -27,8 +27,8 @@ export const metadata: Metadata = {
       {
         url: 'https://calafdoon-frontend.netlify.app/calafdoon-share-v3.jpg',
         secureUrl: 'https://calafdoon-frontend.netlify.app/calafdoon-share-v3.jpg',
-        width: 935,
-        height: 1024,
+        width: 800,
+        height: 876,
         type: 'image/jpeg',
         alt: 'Calafdoon — Ku Guuleyso Lacag EVC Plus!',
       },
