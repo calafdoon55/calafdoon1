@@ -226,7 +226,7 @@ export default function CampaignPage() {
     appDownloadUrl: 'https://play.google.com/store/apps/details?id=app.calafdoon.so',
     facebookUrl: 'https://www.facebook.com/share/197rU6G3BX/',
     telegramUrl: 'https://t.me/calafdoon',
-    rewardAmount: '2000',
+    rewardAmount: '200',
     targetCount: 200,
     campaignStartTime: '08:00 AM',
     campaignEndTime: '11:59 PM',
@@ -643,7 +643,8 @@ export default function CampaignPage() {
 
   const handleCopyLink = () => {
     if (!referralLink) return;
-    navigator.clipboard.writeText(referralLink);
+    const text = `Asc walaal! Shirkadda Calafdoon ayaa bixinaysa $200 oo EVC Plus ah! Ka faa'iidayso oo ku dhufo link-gan si aad app-ka ula degto: ${referralLink}`;
+    navigator.clipboard.writeText(text);
     setCopied(true);
     showAppToast('Link-gaaga gaarka ah si guul leh ayaa loo koobiyeeyay! U share gareey asxaabtaada.', 'success');
     setTimeout(() => setCopied(false), 2500);
@@ -651,13 +652,13 @@ export default function CampaignPage() {
 
   const handleWhatsAppShare = () => {
     if (!referralLink) return;
-    const text = `Asc walaal! Shirkadda Calafdoon ayaa bixinaysa $${campaignSettings.rewardAmount} oo EVC Plus ah! Ka faa'iidayso oo ku dhufo link-gan si aad app-ka ula degto: ${referralLink}`;
+    const text = `Asc walaal! Shirkadda Calafdoon ayaa bixinaysa $200 oo EVC Plus ah! Ka faa'iidayso oo ku dhufo link-gan si aad app-ka ula degto: ${referralLink}`;
     window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
   };
 
   const handleTelegramShare = () => {
     if (!referralLink) return;
-    const text = `Hambalyo! Shirkadda Calafdoon $${campaignSettings.rewardAmount} EVC Plus abaalmarin ah: ${referralLink}`;
+    const text = `Asc walaal! Shirkadda Calafdoon ayaa bixinaysa $200 oo EVC Plus ah! Ka faa'iidayso oo ku dhufo link-gan si aad app-ka ula degto: ${referralLink}`;
     window.open(`https://t.me/share/url?url=${encodeURIComponent(referralLink)}&text=${encodeURIComponent(text)}`, '_blank');
   };
 
@@ -699,11 +700,11 @@ export default function CampaignPage() {
   const handleShareClick = async () => {
     setSharesCount((prev) => prev + 1);
     fetch('/api/referral/share', { method: 'POST' }).catch(() => { });
-    const shareUrl = referralLink || (typeof window !== 'undefined' ? window.location.href : 'https://calafdoon.com');
-    const text = `Asc walaal! Shirkadda Calafdoon ayaa bixinaysa $${campaignSettings.rewardAmount} oo EVC Plus ah! Ka faa'iidayso oo ku dhufo link-gan: ${shareUrl}`;
+    const shareUrl = referralLink || (typeof window !== 'undefined' ? window.location.href : 'https://calafdoon-frontend.netlify.app');
+    const text = `Asc walaal! Shirkadda Calafdoon ayaa bixinaysa $200 oo EVC Plus ah! Ka faa'iidayso oo ku dhufo link-gan si aad app-ka ula degto: ${shareUrl}`;
     if (typeof navigator !== 'undefined' && navigator.share) {
       try {
-        await navigator.share({ title: `Calafdoon Ololaha $${campaignSettings.rewardAmount} EVC Plus`, text, url: shareUrl });
+        await navigator.share({ title: `Calafdoon Ololaha $200 EVC Plus`, text, url: shareUrl });
         return;
       } catch { }
     }
