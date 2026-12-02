@@ -25,10 +25,10 @@ export const metadata: Metadata = {
     siteName: 'Calafdoon',
     images: [
       {
-        url: 'https://calafdoon-frontend.netlify.app/calafdoon-share-v2.jpg',
-        secureUrl: 'https://calafdoon-frontend.netlify.app/calafdoon-share-v2.jpg',
-        width: 1200,
-        height: 630,
+        url: 'https://calafdoon-frontend.netlify.app/calafdoon-share-v3.jpg',
+        secureUrl: 'https://calafdoon-frontend.netlify.app/calafdoon-share-v3.jpg',
+        width: 935,
+        height: 1024,
         type: 'image/jpeg',
         alt: 'Calafdoon — Ku Guuleyso Lacag EVC Plus!',
       },
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Calafdoon — Ku Guuleyso Abaalmarin Lacag ah EVC Plus!',
     description: 'La deg App-ka, la wadaag asxaabtaada, oo dooro lambarkaaga nasiibka si aad ugu guuleysato lacag EVC Plus ah.',
-    images: ['https://calafdoon-frontend.netlify.app/calafdoon-share-v2.jpg'],
+    images: ['https://calafdoon-frontend.netlify.app/calafdoon-share-v3.jpg'],
   },
 };
 
