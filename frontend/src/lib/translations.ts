@@ -98,13 +98,13 @@ export const translations: Translations = {
   'task4.yourNumber': { so: 'Lambarkaaga Nasiibka:', en: 'Your Lucky Number:' },
 
   // Lucky Number Modal
-  'luckyModal.title': { so: 'Dooro Lambarkaaga Nasiibka (1 - 100)', en: 'Choose Your Lucky Number (1 - 100)' },
+  'luckyModal.title': { so: 'Dooro Lambarkaaga Nasiibka (1 - 1,000)', en: 'Choose Your Lucky Number (1 - 1,000)' },
   'luckyModal.note': { so: '⚠️ Digniin: Waxaad haysataa 1 JAANIS oo kaliya! Marka aad xaqiijiso lambarkan dib dambe uma beddeli kartid.', en: '⚠️ Notice: You have ONLY 1 CHANCE! Once confirmed, this number is permanently locked.' },
-  'luckyModal.inputLabel': { so: 'Gali Lambar (0 ilaa 10,000):', en: 'Enter Number (0 to 10,000):' },
+  'luckyModal.inputLabel': { so: 'Gali Lambar (1 ilaa 1,000):', en: 'Enter Number (1 to 1,000):' },
   'luckyModal.randomBtn': { so: '🎲 Nambar Nasiib ah (Random)', en: '🎲 Pick Random Number' },
   'luckyModal.popular': { so: 'Lambarrada Caanka ah:', en: 'Popular Picks:' },
   'luckyModal.confirmBtn': { so: '🔒 Xaqiiji & Xir Lambarkan', en: '🔒 Confirm & Lock This Number' },
-  'luckyModal.invalidMsg': { so: 'Fadlan dooro lambar u dhexeeya 1 iyo 100', en: 'Please choose a valid number between 1 and 100' },
+  'luckyModal.invalidMsg': { so: 'Fadlan dooro lambar u dhexeeya 1 ilaa 1,000', en: 'Please choose a valid number between 1 and 1,000' },
 
   // Claim Button
   'claim.button': { so: 'QAADO', en: 'CLAIM' },

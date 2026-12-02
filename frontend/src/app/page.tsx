@@ -1305,8 +1305,8 @@ export default function CampaignPage() {
                                     <span className="text-xs font-black text-amber-800 uppercase tracking-wide flex items-center gap-1">
                                       <Gift className="w-3.5 h-3.5 text-amber-600" />
                                       {language === 'en'
-                                        ? 'Your Lucky Number (0 - 10,000)'
-                                        : 'Lambarkaaga Baqti-Nasiibka (0 - 10,000)'}
+                                        ? 'Your Lucky Number (1 - 1,000)'
+                                        : 'Lambarkaaga Baqti-Nasiibka (1 - 1,000)'}
                                     </span>
                                     {!userData.isLuckyNumberLocked ? (
                                       <span className="px-2 py-0.5 rounded-full bg-amber-500 text-slate-950 text-[10px] font-black uppercase shadow-xs">
@@ -1328,11 +1328,11 @@ export default function CampaignPage() {
                                       <span>
                                         {language === 'en' ? (
                                           <>
-                                            You have <strong>1 CHANCE</strong> to choose your lucky number (0 to 10,000). Once confirmed, it is locked permanently. The winner will be announced automatically <strong>when the timer ends!</strong>
+                                            You have <strong>1 CHANCE</strong> to choose your lucky number (1 to 1,000). Once confirmed, it is locked permanently. The winner will be announced automatically <strong>when the timer ends!</strong>
                                           </>
                                         ) : (
                                           <>
-                                            Waxaad haysataa <strong>1 JAANIS</strong> oo aad ku doorato lambarkaaga nasiibka (0 ilaa 10,000). Marka aad xaqiijiso waa la xirayaa dibna looma bedeli karo. Guuleystaha waxaa si toos ah loogu dhawaaqi doonaa <strong>marka saacaddu ay dhammaato!</strong>
+                                            Waxaad haysataa <strong>1 JAANIS</strong> oo aad ku doorato lambarkaaga nasiibka (1 ilaa 1,000). Marka aad xaqiijiso waa la xirayaa dibna looma bedeli karo. Guuleystaha waxaa si toos ah loogu dhawaaqi doonaa <strong>marka saacaddu ay dhammaato!</strong>
                                           </>
                                         )}
                                       </span>
@@ -1982,11 +1982,11 @@ export default function CampaignPage() {
               <p className="text-xs text-slate-600 mt-1">
                 {language === 'en' ? (
                   <>
-                    Enter a number between <strong>0 and 10,000</strong>. You have <strong>1 chance</strong> only!
+                    Enter a number between <strong>1 and 1,000</strong>. You have <strong>1 chance</strong> only!
                   </>
                 ) : (
                   <>
-                    Geli lambar aad jeceshahay oo u dhexeeya <strong>0 ilaa 10,000</strong>. Waxaad haysataa <strong>1 fursad</strong> oo keliya!
+                    Geli lambar aad jeceshahay oo u dhexeeya <strong>1 ilaa 1,000</strong>. Waxaad haysataa <strong>1 fursad</strong> oo keliya!
                   </>
                 )}
               </p>
@@ -2018,7 +2018,7 @@ export default function CampaignPage() {
                   type="text"
                   inputMode="numeric"
                   pattern="[0-9]*"
-                  placeholder="0"
+                  placeholder="1"
                   value={customLuckyText}
                   onChange={(e) => {
                     const digitsOnly = e.target.value.replace(/[^0-9]/g, '');
@@ -2028,8 +2028,8 @@ export default function CampaignPage() {
                       return;
                     }
                     const parsed = Number(cleaned);
-                    const capped = Math.min(10000, parsed);
-                    setCustomLuckyText(parsed > 10000 ? '10000' : cleaned);
+                    const capped = Math.min(1000, parsed);
+                    setCustomLuckyText(parsed > 1000 ? '1000' : cleaned);
                     setCustomLuckyInput(capped);
                   }}
                   className="w-32 px-4 py-3 text-center text-3xl font-black font-mono rounded-2xl border-2 border-amber-400 text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500 shadow-inner"
@@ -2037,7 +2037,7 @@ export default function CampaignPage() {
                 <button
                   type="button"
                   onClick={() => {
-                    const rnd = Math.floor(Math.random() * 10001);
+                    const rnd = Math.floor(Math.random() * 1000) + 1;
                     setCustomLuckyInput(rnd);
                     setCustomLuckyText(String(rnd));
                   }}
@@ -2051,7 +2051,7 @@ export default function CampaignPage() {
 
               {/* Quick Preset Number Chips */}
               <div className="flex items-center justify-center gap-1.5 flex-wrap">
-                {[0, 7, 77, 100, 500, 1000, 2026, 5000, 7777, 10000].map((num) => (
+                {[1, 7, 77, 100, 250, 500, 777, 888, 999, 1000].map((num) => (
                   <button
                     key={num}
                     type="button"
@@ -2083,14 +2083,15 @@ export default function CampaignPage() {
                 type="button"
                 disabled={savingLuckyNumber}
                 onClick={() => {
-                  if (customLuckyText === '') {
+                  const num = Number(customLuckyText);
+                  if (customLuckyText === '' || isNaN(num) || num < 1 || num > 1000) {
                     showAppToast(
-                      language === 'en' ? 'Please enter a number between 0 and 10,000.' : 'Fadlan geli lambar u dhexeeya 0 ilaa 10,000.',
+                      language === 'en' ? 'Please enter a number between 1 and 1,000.' : 'Fadlan geli lambar u dhexeeya 1 ilaa 1,000.',
                       'error'
                     );
                     return;
                   }
-                  handlePickLuckyNumber(Number(customLuckyText));
+                  handlePickLuckyNumber(num);
                 }}
                 className="flex-1 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 text-slate-950 font-black text-xs uppercase tracking-wider shadow-md disabled:opacity-50 cursor-pointer"
               >

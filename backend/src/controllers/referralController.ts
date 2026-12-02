@@ -298,8 +298,8 @@ export class ReferralController {
       }
       const { winningNumber, winnerPhone, drawStartDate, drawEndDate, rewardAmount } = req.body;
       const parsedNumber = Number(winningNumber);
-      if (isNaN(parsedNumber) || parsedNumber < 0 || parsedNumber > 10000) {
-        return res.status(400).json({ ok: false, error: 'Lambarka baqti-nasiibka waa inuu u dhaxeeyaa 0 ilaa 10,000' });
+      if (isNaN(parsedNumber) || parsedNumber < 1 || parsedNumber > 1000) {
+        return res.status(400).json({ ok: false, error: 'Lambarka baqti-nasiibka waa inuu u dhaxeeyaa 1 ilaa 1,000' });
       }
 
       const result = await ReferralService.drawLuckyWinner(
@@ -338,8 +338,8 @@ export class ReferralController {
         return res.status(400).json({ ok: false, error: 'Fadlan geli lambarkaaga iyo lambarka baqti-nasiibka' });
       }
       const parsedNumber = Number(luckyNumber);
-      if (isNaN(parsedNumber) || parsedNumber < 0 || parsedNumber > 10000) {
-        return res.status(400).json({ ok: false, error: 'Lambarka baqti-nasiibka waa inuu u dhaxeeyaa 0 ilaa 10,000' });
+      if (isNaN(parsedNumber) || parsedNumber < 1 || parsedNumber > 1000) {
+        return res.status(400).json({ ok: false, error: 'Lambarka baqti-nasiibka waa inuu u dhaxeeyaa 1 ilaa 1,000' });
       }
       const updated = await ReferralService.updateUserLuckyNumber(String(phone), parsedNumber);
       return res.json({ ok: true, data: updated });

@@ -254,10 +254,10 @@ export class ReferralService {
 
     if (!user) return null;
 
-    // Ensure user has a Lucky Number (0 - 10,000)
+    // Ensure user has a Lucky Number (1 - 1,000)
     if (!user.luckyNumber && user.luckyNumber !== 0) {
       const phoneDigits = cleanPhone.slice(-4);
-      const generated = parseInt(phoneDigits, 10) % 10001;
+      const generated = (parseInt(phoneDigits, 10) % 1000) + 1;
       user = await prisma.referralUser.update({
         where: { id: user.id },
         data: { luckyNumber: generated },
@@ -517,10 +517,10 @@ export class ReferralService {
 
     if (!user) return null;
 
-    // Ensure user has a Lucky Number (0 - 10,000)
+    // Ensure user has a Lucky Number (1 - 1,000)
     if (!user.luckyNumber && user.luckyNumber !== 0) {
       const phoneDigits = user.phone.slice(-4);
-      const generated = parseInt(phoneDigits, 10) % 10001;
+      const generated = (parseInt(phoneDigits, 10) % 1000) + 1;
       user = await prisma.referralUser.update({
         where: { id: user.id },
         data: { luckyNumber: generated },
@@ -619,12 +619,12 @@ export class ReferralService {
   }
 
   /**
-   * User: Pick or update custom Lucky Draw number (0-10,000)
+   * User: Pick or update custom Lucky Draw number (1-1,000)
    * Rule: Once chosen or assigned, user CANNOT change it again (isLuckyNumberLocked: true)
    */
   static async updateUserLuckyNumber(phone: string, luckyNumber: number) {
-    if (luckyNumber < 0 || luckyNumber > 10000) {
-      throw new Error('Lambarka baqti-nasiibku waa inuu u dhaxeeyaa 0 ilaa 10,000');
+    if (luckyNumber < 1 || luckyNumber > 1000) {
+      throw new Error('Lambarka baqti-nasiibku waa inuu u dhaxeeyaa 1 ilaa 1,000');
     }
     const cleanPhone = phone.replace(/[^0-9]/g, '');
     const user = await prisma.referralUser.findUnique({
@@ -697,7 +697,7 @@ export class ReferralService {
   }
 
   /**
-   * Admin: Draw Lucky Winner (Selects winning number 0-10,000, sets winner, marks PAID, and announces with custom reward amount 1 to 3000)
+   * Admin: Draw Lucky Winner (Selects winning number 1-1,000, sets winner, marks PAID, and announces with custom reward amount 1 to 3000)
    */
   static async drawLuckyWinner(
     winningNumber: number,
@@ -706,8 +706,8 @@ export class ReferralService {
     drawEndDate?: string,
     rewardAmount?: string
   ) {
-    if (winningNumber < 0 || winningNumber > 10000) {
-      throw new Error('Lambarka baqti-nasiibka waa inuu u dhaxeeyaa 0 ilaa 10,000');
+    if (winningNumber < 1 || winningNumber > 1000) {
+      throw new Error('Lambarka baqti-nasiibka waa inuu u dhaxeeyaa 1 ilaa 1,000');
     }
 
     const currentSettings = await this.getCampaignSettings();

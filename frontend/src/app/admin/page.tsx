@@ -132,8 +132,8 @@ export default function AdminDashboardPage() {
   const [activeTab, setActiveTab] = useState<'campaign' | 'users' | 'reports' | 'clicks'>('campaign');
 
   // Lucky Draw State
-  const [adminLuckyNumber, setAdminLuckyNumber] = useState<number>(1000);
-  const [adminLuckyInput, setAdminLuckyInput] = useState<string>('1000');
+  const [adminLuckyNumber, setAdminLuckyNumber] = useState<number>(1);
+  const [adminLuckyInput, setAdminLuckyInput] = useState<string>('1');
   const [drawStartDate, setDrawStartDate] = useState('2026-11-26');
   const [drawEndDate, setDrawEndDate] = useState('2026-11-30');
   const [savingDrawConfig, setSavingDrawConfig] = useState(false);
@@ -361,8 +361,8 @@ export default function AdminDashboardPage() {
   // Draw and Reward Lucky Winner (With custom reward amount 1 to 3000)
   const handleDrawWinner = async (chosenNumber = adminLuckyNumber, specificPhone = selectedWinnerPhone) => {
     if (!adminToken) return;
-    if (!specificPhone && (adminLuckyInput === '' || chosenNumber < 1000 || chosenNumber > 10000)) {
-      showToast('Fadlan geli Lambarka Guusha oo u dhexeeya 1,000 ilaa 10,000.', 'error');
+    if (!specificPhone && (adminLuckyInput === '' || chosenNumber < 1 || chosenNumber > 1000)) {
+      showToast('Fadlan geli Lambarka Guusha oo u dhexeeya 1 ilaa 1,000.', 'error');
       return;
     }
     setDrawingWinner(true);
@@ -461,8 +461,8 @@ export default function AdminDashboardPage() {
   // Save All Unified Campaign Config (Links, Reward, Target, Unified Timer, Winning Number)
   const handleSaveDrawConfig = async () => {
     if (!adminToken) return;
-    if (adminLuckyInput === '' || Number(adminLuckyInput) < 1000 || Number(adminLuckyInput) > 10000) {
-      showToast('Fadlan geli Lambarka Guusha oo u dhexeeya 1,000 ilaa 10,000.', 'error');
+    if (adminLuckyInput === '' || Number(adminLuckyInput) < 1 || Number(adminLuckyInput) > 1000) {
+      showToast('Fadlan geli Lambarka Guusha oo u dhexeeya 1 ilaa 1,000.', 'error');
       return;
     }
     setSavingDrawConfig(true);
@@ -985,7 +985,7 @@ export default function AdminDashboardPage() {
                       <th className="py-3.5 px-4">Clicks</th>
                       <th className="py-3.5 px-4">Referrals ({data?.settings?.targetCount || 200} Target)</th>
                       <th className="py-3.5 px-4">Shardi 1 & 3</th>
-                      <th className="py-3.5 px-4">Baqti-Nasiib (#0-10,000)</th>
+                      <th className="py-3.5 px-4">Baqti-Nasiib (#1-1,000)</th>
                       <th className="py-3.5 px-4">Xaaladda Payout</th>
                       <th className="py-3.5 px-4 text-right">Ficilka Admin</th>
                     </tr>
@@ -1383,7 +1383,7 @@ export default function AdminDashboardPage() {
                     Maamulka Ololaha, Saacadda, Linkiyada & Baqti-Nasiibka
                   </h3>
                   <p className="text-xs text-slate-400 mt-1 max-w-2xl leading-relaxed">
-                    Halkan waxaad hal meel kaga maamulaysaa dhammaan linkiyada app-ka, tirada shardiga (100, 200, 300), saacadda ololaha (Hal Timer oo Midaysan), lambarka guusha (1,000-10,000), iyo qadarka abaalmarinta ($1 ilaa $3000).
+                    Halkan waxaad hal meel kaga maamulaysaa dhammaan linkiyada app-ka, tirada shardiga (100, 200, 300), saacadda ololaha (Hal Timer oo Midaysan), lambarka guusha (1-1,000), iyo qadarka abaalmarinta ($1 ilaa $3000).
                   </p>
                 </div>
 
@@ -1391,7 +1391,7 @@ export default function AdminDashboardPage() {
                   <button
                     type="button"
                     onClick={() => {
-                      const rnd = Math.floor(Math.random() * 9001) + 1000;
+                      const rnd = Math.floor(Math.random() * 1000) + 1;
                       setAdminLuckyNumber(rnd);
                       setAdminLuckyInput(String(rnd));
                       fetchCandidates(rnd);
@@ -1399,7 +1399,7 @@ export default function AdminDashboardPage() {
                     className="px-4 py-2.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold text-xs flex items-center gap-2 transition-all shrink-0 cursor-pointer shadow-xs"
                   >
                     <Dice5 className="w-4 h-4 text-amber-400" />
-                    <span>🎲 Dooro Random (1,000-10,000)</span>
+                    <span>🎲 Dooro Random (1-1,000)</span>
                   </button>
                 </div>
               </div>
@@ -1414,14 +1414,14 @@ export default function AdminDashboardPage() {
                   </h4>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {/* Winning Number (1,000 - 10,000) */}
+                    {/* Winning Number (1 - 1,000) */}
                     <div className="bg-slate-900/90 p-4 rounded-2xl border border-slate-800 space-y-2">
                       <label className="block text-xs font-bold text-amber-300 flex items-center justify-between">
-                        <span>Lambarka Guusha (1,000 - 10,000) *</span>
+                        <span>Lambarka Guusha (1 - 1,000) *</span>
                         <button
                           type="button"
                           onClick={() => {
-                            const rnd = Math.floor(Math.random() * 9001) + 1000;
+                            const rnd = Math.floor(Math.random() * 1000) + 1;
                             setAdminLuckyNumber(rnd);
                             setAdminLuckyInput(String(rnd));
                             fetchCandidates(rnd);
@@ -1436,7 +1436,7 @@ export default function AdminDashboardPage() {
                         type="text"
                         inputMode="numeric"
                         pattern="[0-9]*"
-                        placeholder="1000"
+                        placeholder="1"
                         value={adminLuckyInput}
                         onChange={(e) => {
                           const digitsOnly = e.target.value.replace(/[^0-9]/g, '');
@@ -1446,30 +1446,30 @@ export default function AdminDashboardPage() {
                             return;
                           }
                           const parsed = Number(cleaned);
-                          const capped = Math.min(10000, parsed);
-                          const display = parsed > 10000 ? '10000' : cleaned;
+                          const capped = Math.min(1000, parsed);
+                          const display = parsed > 1000 ? '1000' : cleaned;
                           setAdminLuckyInput(display);
                           setAdminLuckyNumber(capped);
-                          if (capped >= 1000) {
+                          if (capped >= 1) {
                             fetchCandidates(capped);
                           }
                         }}
                         onBlur={() => {
                           if (adminLuckyInput === '') {
-                            setAdminLuckyInput('1000');
-                            setAdminLuckyNumber(1000);
-                            fetchCandidates(1000);
+                            setAdminLuckyInput('1');
+                            setAdminLuckyNumber(1);
+                            fetchCandidates(1);
                             return;
                           }
                           const parsed = Number(adminLuckyInput);
-                          const clamped = isNaN(parsed) ? 1000 : Math.max(1000, Math.min(10000, parsed));
+                          const clamped = isNaN(parsed) ? 1 : Math.max(1, Math.min(1000, parsed));
                           setAdminLuckyNumber(clamped);
                           setAdminLuckyInput(String(clamped));
                           fetchCandidates(clamped);
                         }}
                         className="w-full px-4 py-3 text-center text-2xl font-black font-mono rounded-xl bg-slate-950 border-2 border-amber-500/70 text-amber-400 focus:outline-none focus:border-amber-400 shadow-inner"
                       />
-                      <p className="text-[11px] text-slate-400">Geli lambar u dhexeeya 1,000 ilaa 10,000 ama riix Random</p>
+                      <p className="text-[11px] text-slate-400">Geli lambar u dhexeeya 1 ilaa 1,000 ama riix Random</p>
                     </div>
 
                     {/* Reward Amount ($1 to $3000) */}
